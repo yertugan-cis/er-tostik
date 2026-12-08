@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ер Төстік: ертегіден тарихқа</title>
+<meta name="claude:search" content="Школьный исследовательский проект о казахской сказке «Ер Төстік» в стиле пиксельной 8-битной игры: живой пиксельный пейзаж степи с горами и юртой, который темнеет от заката к ночи при прокрутке, падающие звёзды по клику, мелодия домбры. Разделы о пути героя, персонажах, металлах, коне, шумерских параллелях, матрица для уроков и книга ответов на вопросы жюри. Сайт на казахском языке.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/press-start-2p@5.3.1/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/tiny5@5.3.2/index.css">
+<style>
+/* VOICE: ойын-сапар, ертегі әлеміне кіру, бірақ ғылыми мазмұн
+   IDEA: 8-биттік ойын: батыр сапары деңгейлерден өтеді, фонда тірі пиксель дала
+   PICTURE: canvas пиксель пейзаж - тау, киіз үй, шөп; айналдырғанда кеш түнге ауысады
+   COLOUR and TYPE: түнгі күлгін + алтын + жасылтым; Press Start 2P тақырып, Tiny5 мәтін
+   LAYOUT: мөлдір күлгін пиксель панельдер толық экран фонның үстінде қалқиды */
+:root{color-scheme:dark;--ink:#0b0624;--pu:#7a4fe0;--pu2:#5b2bb5;--gold:#ffcf6b;--tx:#f4eeff;--pn:rgba(20,11,52,.86);--ln:#7a5be0;--mint:#7fe0c2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:#1c1037;color:var(--tx);font:20px/1.45 "Tiny5",monospace;overflow-x:clip;-webkit-font-smoothing:none}
+h1,h2,h3{font-family:"Press Start 2P",monospace;font-weight:400;line-height:1.35;margin:0 0 .7em;text-wrap:balance}
+h2{font-size:clamp(18px,2.6vw,28px);color:var(--gold);text-shadow:3px 3px 0 var(--ink)}
+h3{font-size:14px;color:var(--gold)}
+p{margin:0 0 .8em;max-width:70ch}b{color:var(--gold);font-weight:400}a{color:var(--gold)}
+#sky{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:0;cursor:crosshair}
+main{position:relative;z-index:1}
+.band{padding:clamp(28px,5vw,64px) max(4vw,14px)}.wrap{max-width:1140px;margin:0 auto}
+.pn{background:var(--pn);border:3px solid var(--ln);box-shadow:6px 6px 0 var(--ink);padding:clamp(16px,2.6vw,28px)}
+.btn{font:12px/1 "Press Start 2P",monospace;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:14px 16px;cursor:pointer;min-height:44px;color:var(--ink);background:var(--gold)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<style>
+#intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;text-align:center;padding:20px;background:linear-gradient(transparent 0,rgba(11,6,36,.25) 60%,rgba(11,6,36,.6))}
+body:has(#intro:not(.hide)) main{visibility:hidden}
+#intro.hide{opacity:0;pointer-events:none;transition:opacity .6s}
+#intro .top{position:absolute;top:18px;left:20px;right:20px;display:flex;justify-content:space-between;font:11px "Press Start 2P";color:var(--gold)}
+#intro .top span:last-child{color:var(--tx)}
+#intro small{font:9px "Press Start 2P";letter-spacing:1px;display:block;margin-bottom:14px;color:var(--tx)}
+#intro h1{font-size:clamp(20px,4.6vw,44px);color:#f2d9ff;text-shadow:4px 4px 0 var(--pu2),8px 8px 0 var(--ink)}
+#intro p{margin:0 auto 18px;font-size:22px}
+#intro .col{display:grid;gap:14px;justify-items:center}
+.eq{display:inline-flex;gap:2px;align-items:flex-end;height:14px;margin-right:8px;vertical-align:-2px}.eq i{width:4px;background:currentColor;animation:eq .8s steps(4) infinite}
+.eq i:nth-child(1){height:40%}.eq i:nth-child(2){height:90%;animation-delay:.2s}.eq i:nth-child(3){height:55%;animation-delay:.4s}.eq i:nth-child(4){height:100%;animation-delay:.1s}
+@keyframes eq{50%{transform:scaleY(.4)}}
+#kui1{background:var(--mint)}#enter{background:var(--pu);color:#fff}
+#dombra{position:absolute;left:3vw;bottom:14vh;width:min(26vw,220px);image-rendering:pixelated;animation:sway 3s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(-3deg)}}
+.notes{position:absolute;left:12vw;top:16vh;font:22px "Press Start 2P";color:var(--gold)}.notes span{display:inline-block;animation:fl 2.4s steps(6) infinite;margin-right:18px}.notes span:nth-child(2){animation-delay:.8s}.notes span:nth-child(3){animation-delay:1.6s}
+@keyframes fl{50%{transform:translateY(-14px)}}
+#intro .foot{position:absolute;bottom:16px;left:0;right:0;font-size:16px;color:var(--tx)}
+@media(max-width:700px){#dombra{opacity:.45;bottom:4vh}.notes{display:none}}
+</style>
+<div id="intro">
+ <div class="top"><span>ЕР ТӨСТІК'26</span><span>11-12 жел. · Астана</span></div>
+ <canvas id="dombra" width="44" height="110" aria-hidden="true"></canvas>
+ <div class="notes" aria-hidden="true"><span>♪</span><span>♫</span><span>♪</span></div>
+ <div class="col">
+  <small>САПАРЫҢ ОСЫ ЖЕРДЕН БАСТАЛАДЫ</small>
+  <h1>Дыбысты қосыңыз</h1>
+  <p>Домбыра, тау, дала.<br>Ер Төстіктің ырғағын сезін.</p>
+  <button class="btn" id="kui1"><span class="eq"><i></i><i></i><i></i><i></i></span>Күйді қосу</button>
+  <button class="btn" id="enter">ЕРТЕГІГЕ КІРУ →</button>
+ </div>
+ <div class="foot">Жобаның авторы: Құрманғали Ертұған</div>
+</div>
+
+<main>
+<style>
+nav{position:sticky;top:0;z-index:10;background:rgba(11,6,36,.9);border-bottom:3px solid var(--ln)}
+nav .wrap{display:flex;align-items:center;gap:10px;padding:10px max(4vw,14px);max-width:none}
+.logo{font:13px "Press Start 2P";color:#fff;margin-right:auto;line-height:1.2}.logo small{display:block;font-size:8px;color:var(--gold);margin-top:4px}
+nav .btn{font-size:10px;padding:10px 12px}
+#snd{background:var(--ink);color:var(--tx);border-color:var(--ln)}#menuB{background:#2a1a5e;color:#fff;border-color:var(--ln)}
+#menu{display:none;position:absolute;right:max(4vw,14px);top:64px;width:min(300px,90vw);padding:10px}
+#menu.open{display:grid}#menu a{padding:10px 8px;text-decoration:none;color:var(--tx);border-bottom:2px dashed #ffffff22}#menu a:hover{color:var(--gold)}
+@media(max-width:520px){#snd .t{display:none}nav a.btn{display:none}.cd{gap:8px}.cd div{min-width:68px;padding:10px 6px}.logo small{display:none}}
+</style>
+<nav><div class="wrap">
+ <div class="logo">ЕР ТӨСТІК<small>ЕРТЕГІДЕН - ТАРИХҚА</small></div>
+ <button class="btn" id="snd" aria-pressed="false"><span class="eq"><i></i><i></i><i></i><i></i></span><span class="t">Күй: өшік</span></button>
+ <a class="btn" href="#qorytyndy" style="text-decoration:none">Қорытынды</a>
+ <button class="btn" id="menuB" aria-expanded="false">☰</button>
+ <div class="pn" id="menu">
+  <a href="#joba">Жоба туралы</a><a href="#jol">Батыр жолы</a><a href="#keyipker">Кейіпкерлер</a><a href="#metal">Металдар</a><a href="#jylqy">Жылқы</a><a href="#etana">Этана</a><a href="#matrica">Матрица</a><a href="#qorytyndy">Қорытынды</a><a href="#kitap">Жауаптар кітабы</a>
+ </div>
+</div></nav>
+
+<style>
+.hero{min-height:calc(100vh - 66px);display:flex;flex-direction:column;justify-content:space-between}
+.big{font:clamp(34px,8.5vw,96px)/1.05 "Press Start 2P";color:#d9c8ff;text-shadow:4px 4px 0 var(--pu2),8px 8px 0 #2b1667,12px 12px 0 var(--ink);margin:0 0 18px}
+.big span{display:inline-block;transform:translateY(-.18em) rotate(-4deg);color:#efe2ff}
+.hero .lead{font-size:clamp(20px,2.2vw,26px);max-width:34ch;text-shadow:2px 2px 0 var(--ink),-1px -1px 0 var(--ink)}
+.hbox{display:inline-block;background:rgba(11,6,36,.62);border:3px solid #ffffff2a;padding:14px 16px}
+.cd{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.cd div{background:rgba(255,255,255,.08);border:3px solid #ffffff33;padding:12px 10px;min-width:84px;text-align:center}
+.cd b{display:block;font:clamp(20px,3vw,30px) "Press Start 2P";color:#fff}.cd span{font-size:16px}
+.hb{display:grid;gap:6px;font-size:18px;text-shadow:2px 2px 0 var(--ink)}
+</style>
+<header class="band hero"><div class="wrap" style="width:100%">
+ <h1 class="big">ЕР<br>Т<span>Ө</span>СТІК</h1>
+ <p class="lead">Ертегіден - тарихқа: қазақ халық ертегілеріндегі тарихи деректердің ізі</p>
+</div>
+<div class="wrap" style="width:100%"><div class="hbox">
+ <div class="hb">
+  <span><b>Автор:</b> Құрманғали Ертұған · 11-сынып · Canadian International School</span>
+  <span><b>Жетекшісі:</b> Акимбекова Раушан Канатовна, тарих пәні мұғалімі</span>
+  <span id="cdl">Ғылыми жобаны қорғауға дейін қалды:</span>
+ </div>
+ <div class="cd" id="cd"><div><b id="d">0</b><span>күн</span></div><div><b id="h">00</b><span>сағ</span></div><div><b id="m">00</b><span>мин</span></div><div><b id="s">00</b><span>сек</span></div></div>
+ <p style="font-size:16px;margin:14px 0 0;opacity:.85">Аспанды басыңыз - жұлдыз ағады ✦</p>
+</div></div></header>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.stats div{border:3px solid var(--ln);padding:16px;background:rgba(122,79,224,.12)}.stats b{display:block;font:26px "Press Start 2P";color:#fff;margin-bottom:8px}
+.goal{border-left:6px solid var(--gold);padding:10px 16px;background:#ffcf6b14;margin:14px 0}
+.hyp{border-left:6px solid #ff6b8a;padding:10px 16px;background:#ff6b8a14}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+</style>
+<section class="band" id="joba"><div class="wrap two">
+ <div class="pn">
+  <h2>Ертегі деген не?</h2>
+  <p>Қиял-ғажайып ертегілер - тек балаларға арналған қиял емес. Оларда ғасырлар бойы ауызша жеткен халықтың дүниетанымы, әдет-ғұрпы және материалдық мәдениетінің іздері сақталған. Жоба осы іздерді “Ер Төстік” ертегісі арқылы зерттейді.</p>
+  <div class="goal"><b>Мақсаты:</b> ертегідегі сюжеттер мен бейнелердің астарындағы тарихи, археологиялық және этнографиялық деректерді салыстырмалы талдау арқылы анықтау.</div>
+  <div class="hyp"><b>Гипотеза:</b> егер кейіпкерлер мен сюжеттік бұрылыстар мәдени код ретінде оқылса, олардың астарынан Ұлы Дала өркениетінің дүниетанымы мен материалдық мәдениетінің іздерін табуға болады.</div>
+  <p style="margin-top:14px"><b>Әдістері:</b> В.Я. Пропптың құрылымдық талдауы · салыстырмалы-типологиялық әдіс · С. Қондыбайдың мифологиялық реконструкциясы · археологиялық деректерді салыстыру.</p>
+ </div>
+ <div class="stats">
+  <div class="pn"><b>3</b>тарау: миф, археология, ежелгі өркениеттер</div>
+  <div class="pn"><b>7</b>батыр жолының кезеңі</div>
+  <div class="pn"><b>9</b>кейіпкер мен бейне талданды</div>
+  <div class="pn"><b>13</b>ғылыми дереккөз</div>
+ </div>
+</div></section>
+
+<style>
+.lv{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.lv .pn{position:relative;padding-top:34px}
+.lv .n{position:absolute;top:-16px;left:14px;font:14px "Press Start 2P";background:var(--gold);color:var(--ink);border:3px solid var(--ink);padding:8px 10px}
+.lv .w{font:9px "Press Start 2P";color:var(--mint);display:block;margin-bottom:8px}
+</style>
+<section class="band" id="jol"><div class="wrap">
+ <div class="pn" style="margin-bottom:26px"><h2>Батыр жолы: 7 деңгей</h2><p style="margin:0">Пропп әдісімен қарағанда, Ер Төстіктің сапары - жер бетінен жер астына түсіп, қайта көтерілетін тұтас жол. Бұл жеті кезең Пропптың 31 функциясымен дәлме-дәл сәйкес келмейді, бірақ қаһармандық сапардың жалпы үлгісін көрсетеді.</p></div>
+ <div class="swipe-hint"><span>Сырғытыңыз</span><b>← 7 деңгей →</b></div>
+ <div class="lv" id="levels"></div>
+</div></section>
+
+<style>
+.chars{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.ch .tag{font:9px "Press Start 2P";color:var(--ink);background:var(--mint);padding:5px 8px;display:inline-block;margin-bottom:12px}
+.ch h3{font-size:15px;color:#fff}.ch .cv{font-size:17px;color:#cbb8ff;border-top:2px dashed #ffffff26;padding-top:8px;margin:0}
+</style>
+<section class="band" id="keyipker"><div class="wrap">
+ <div class="pn" style="margin-bottom:20px"><h2>Кейіпкерлер</h2><p style="margin:0">Әр бейне тарихи-археологиялық деректермен салыстырылды. Ұқсастық тікелей тарихи дәлел емес, ол зерттеу бағытын көрсетеді.</p></div>
+ <div class="swipe-hint"><span>Сырғытыңыз</span><b>← 9 кейіпкер →</b></div>
+ <div class="chars" id="chars"></div>
+</div></section>
+
+<style>
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0}
+.tl div{border:3px solid var(--ln);padding:16px;background:rgba(255,207,107,.06)}
+.tl .e{font:9px "Press Start 2P";color:var(--mint)}.tl h3{font-size:18px;margin:10px 0}
+@media(max-width:760px){.tl{grid-template-columns:1fr}}
+</style>
+<section class="band" id="metal"><div class="wrap pn">
+ <h2>Далалық металлургия</h2>
+ <p>Қазақстан аумағы - Еуразиядағы ежелгі металл өндіру орталықтарының бірі: Жезқазған, Атасу, Қалба, Алтай. Ертегідегі үш кейіпкердің есімі металл атауларымен байланысты.</p>
+ <div class="swipe-hint"><span>Сырғытыңыз</span><b>← 3 металл →</b></div>
+ <div class="tl">
+  <div><span class="e">ЭНЕОЛИТ</span><h3>Мыс</h3>Мыс бұйымдарының таралуы. Ертегіде: <b>Мыстан кемпір</b></div>
+  <div><span class="e">ҚОЛА ДӘУІРІ</span><h3>Қола</h3>Мыс пен қалайы қорытпасы, құю технологиясы. Жезқазған, Атасу</div>
+  <div><span class="e">ЕРТЕ ТЕМІР ДӘУІРІ</span><h3>Темір</h3>Сақтардың темір қаруы. Ертегіде: <b>Шойынқұлақ</b>, <b>Темір хан</b></div>
+ </div>
+ <p style="margin:0"><b>Нәтиже:</b> бұл есімдер металлургияның нақты хронологиясы емес, күш пен қаттылықтың көркем символдары. “Мыстан” сөзінің этимологиясы қосымша тексеруді қажет етеді.</p>
+</div></section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:19px}
+th{font:10px/1.5 "Press Start 2P";background:var(--gold);color:var(--ink);text-align:left;padding:10px}
+td{padding:10px;border-bottom:2px dashed #ffffff22;vertical-align:top}
+tr:nth-child(even) td{background:#ffffff08}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:3px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--gold);font-size:16px}}
+</style>
+<section class="band" id="jylqy"><div class="wrap two">
+ <div class="pn">
+  <h2>Жылқы және Шалқұйрық</h2>
+  <p><b>Ботай</b> (Солтүстік Қазақстан, б.з.д. IV мыңжылдықтың екінші жартысы) - жылқыны ерте пайдаланудың маңызды айғақтарының бірі. Генетикалық зерттеулер ботай жылқылары қазіргі үй жылқыларының негізгі арғы тегі емес екенін көрсетті, пікірталас жалғасуда.</p>
+  <p style="margin:0"><b>Пазырық</b> (Алтай) және <b>Берел</b> (Шығыс Қазақстан) қорғандарында жылқылар адаммен бірге, сәнді әбзелдерімен жерленген.</p>
+ </div>
+ <div class="pn">
+  <h3>Шалқұйрық vs Слейпнир</h3>
+  <table class="stack"><thead><tr><th>Өлшем</th><th>Шалқұйрық</th><th>Слейпнир</th></tr></thead><tbody>
+   <tr><td>Дәстүр</td><td>Қазақ ертегісі</td><td>Скандинавия мифі</td></tr>
+   <tr><td>Қызметі</td><td>Батыр серігі</td><td>Одиннің тұлпары</td></tr>
+   <tr><td>Қасиеті</td><td>Сөйлейді, ақыл береді</td><td>Сегіз аяқ</td></tr>
+   <tr><td>Әлемдер</td><td>Жер беті мен жер асты</td><td>Мифтік әлемдер</td></tr>
+  </tbody></table>
+  <p style="margin:12px 0 0;font-size:17px;color:#cbb8ff">Ұқсастық - туыстық емес, қызметтегі ортақ белгі.</p>
+ </div>
+</div></section>
+
+<section class="band" id="etana"><div class="wrap pn">
+ <h2>Шумер мифі: Этана туралы аңыз</h2>
+ <p>Ежелгі Месопотамияда Киш патшасы Этана бүркітті құтқарады, ал бүркіт оны көкке көтереді. “Ер Төстікте” батыр Алып Қарақұстың балапандарын жыланнан құтқарады, құс оны жер бетіне шығарады. Ортақ мотив: <b>жақсылыққа - жақсылық</b>.</p>
+ <div class="swipe-hint"><span>Сырғытыңыз</span><b>← 5 белгі →</b></div><table class="stack swipe-t"><thead><tr><th>Өлшем</th><th>“Ер Төстік”</th><th>“Этана туралы аңыз”</th></tr></thead><tbody id="etab"></tbody></table>
+ <p style="margin:14px 0 0">Бұл - <b>типологиялық ұқсастық</b>, “Ер Төстік” шумерлерден шықты деген дәлел емес. Үш түсіндірме болуы мүмкін: ежелгі мәдени байланыс, кейінгі фольклорлық ықпал немесе ұқсас мотивтердің тәуелсіз пайда болуы.</p>
+</div></section>
+
+<section class="band" id="matrica"><div class="wrap pn">
+ <h2>Пәнаралық матрица</h2>
+ <p>Тарих пен қазақ әдебиеті сабақтарында бір бейнені бірнеше ғылыми тұрғыдан талдауға арналған кесте.</p>
+ <div class="swipe-hint"><span>Сырғытыңыз</span><b>← 7 бейне →</b></div><table class="stack swipe-t"><thead><tr><th>Ертегілік бейне</th><th>Мифологиялық мағынасы</th><th>Тарихи баламасы</th></tr></thead><tbody id="mtab"></tbody></table>
+</div></section>
+
+<style>
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:18px}
+.quote{font:clamp(13px,1.6vw,17px)/1.7 "Press Start 2P";color:var(--gold);text-shadow:3px 3px 0 var(--ink);max-width:48ch}
+</style>
+<section class="band" id="qorytyndy"><div class="wrap">
+ <div class="pn" style="margin-bottom:16px"><h2>Қорытынды</h2></div>
+ <div class="res">
+  <div class="pn"><h3>Гипотеза ішінара расталды</h3>Ертегіде әртүрлі дәуірлердің мәдени қабаттары бар, бірақ ол өзгеріссіз сақталған “аңыз” емес.</div>
+  <div class="pn"><h3>Екі ұғым ажыратылды</h3>Тарихи-генетикалық байланыс пен типологиялық ұқсастық бір нәрсе емес.</div>
+  <div class="pn"><h3>Мектепке пайдасы</h3>Матрица 10-11 сыныптарда тарих, әдебиет және мәдениеттану сабақтарында қолданылады.</div>
+  <div class="pn"><h3>Болашақ бағыт</h3>Ертегінің әр нұсқасын және басқа түркі халықтарының ертегілерін салыстыру.</div>
+ </div>
+ <div class="pn"><p class="quote" style="margin:0">Ер Төстіктің жер астынан аман оралуы - халықтың өз рухани тамырына оралуының символы.</p></div>
+</div></section>
+
+<style>
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#f3e6c4;color:#2a1a10;border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);min-height:300px;perspective:1200px}
+.book>div{padding:clamp(18px,3vw,32px)}.book .l{border-right:4px dashed #b8996080}
+.book .qn{font:10px "Press Start 2P";color:#a0522d}.book h3{color:#2a1a10;font-size:15px;line-height:1.6;margin-top:12px}
+.book p{font-size:21px;color:#2a1a10}
+.book .r{transform-origin:left center}.book .r.flip{animation:flip .45s steps(6)}@keyframes flip{0%{transform:rotateY(-90deg)}100%{transform:none}}
+.bn{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:18px;font:12px "Press Start 2P"}
+@media(max-width:700px){.book{grid-template-columns:1fr}.book .l{border-right:0;border-bottom:4px dashed #b8996080}}
+</style>
+<section class="band" id="kitap"><div class="wrap">
+ <div class="pn" style="margin-bottom:18px"><h2>Жауаптар кітабы</h2><p style="margin:0">Жюри жиі қоятын сұрақтар. Беттерді түймелермен, саусақпен сырғытып немесе ← → пернелерімен парақтаңыз.</p></div>
+ <div class="book" aria-live="polite"><div class="l"><span class="qn" id="qn">СҰРАҚ 1</span><h3 id="qq"></h3></div><div class="r" id="qa"><p id="qt"></p></div></div>
+ <div class="bn"><button class="btn" id="prev" aria-label="Алдыңғы бет">←</button><span id="pg">1 / 8</span><button class="btn" id="next" aria-label="Келесі бет">→</button></div>
+</div></section>
+
+<style>
+footer{background:rgba(11,6,36,.94);border-top:3px solid var(--ln);font-size:17px}
+footer ol{columns:2 300px;column-gap:40px;padding-left:22px}footer li{break-inside:avoid;margin-bottom:6px}
+</style>
+<footer class="band"><div class="wrap">
+ <h3>Негізгі әдебиеттер</h3>
+ <ol>
+  <li>Қондыбай С. Ертегіге айналған мифология. Алматы: Ғылым, 2002.</li>
+  <li>Қондыбай С. Гиперборея: родословие эпохи сновидений. Алматы, 2003.</li>
+  <li>Наурызбаева З. “Ер-Тостик”: Реконструкция ритуала “третьего рождения”. otuken.kz, 2010.</li>
+  <li>Әсемқұлов Т. Единая тюркская мифологическая система // Рух-Мирас, 2004.</li>
+  <li>Марғұлан Ә.Х. Қазақ аңыз-ертегілері және тарихи жыраулар дәстүрі. Алматы, 1985.</li>
+  <li>Пропп В.Я. Морфология волшебной сказки. Москва: Наука, 1969.</li>
+  <li>Пропп В.Я. Исторические корни волшебной сказки. Ленинград, 1986.</li>
+  <li>Зуев Ю.А. Ранние тюрки: очерки истории и идеологии. Алматы, 2002.</li>
+  <li>Шашкина Г.З. Структурно-семантические особенности сказки “Ер-Тостик”, 2020.</li>
+ </ol>
+ <p style="margin-top:18px">Жасаған: Құрманғали Ертұған · Астана, 2026. Әуен сайттың өзінде синтезделеді.</p>
+</div></footer>
+</main>
+<nav id="tabs" aria-label="Бөлімдер">
+ <a href="#joba"><i>?</i>Жоба</a><a href="#jol"><i>7</i>Жол</a><a href="#keyipker"><i>☺</i>Батыр</a><a href="#matrica"><i>▦</i>Кесте</a><a href="#kitap"><i>❞</i>Сұрақ</a>
+</nav>
+
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const L=[["ЖЕР БЕТІ","Жетіспеушілік","Ерназардың сегіз ұлы малмен кетіп, жоғалады."],["ЖЕР БЕТІ","Ерекше туылу","Төстік шаңырақтағы төс етпен байланысты дүниеге келеді. Шаңырақ - аспанға ашылған терезе."],["ЖЕР БЕТІ","Сапарға аттану","Батыр ағаларын іздеп жолға шығады."],["ЖЕР БЕТІ","Көмекші","Кенжекей таңдаған Шалқұйрық сенімді серікке айналады."],["ЖЕР АСТЫ","Өзге әлемге өту","Мыстан кемпірдің айласымен батыр жер астына түседі."],["ЖЕР АСТЫ","Сынақтар","Жылан-Бапы хан, Темір хан, ғажайып көмекшілер: Желаяқ, Таусоғар, Көлтауысар."],["АСПАН","Қайта оралу","Алып Қарақұс балапандарын құтқарған батырды жер бетіне алып шығады."]];
+const C=[["Күн культі","Ер Төстік","Шаңырақтағы төс еттен туылуы күн текті қаһарман туралы мифпен салыстырылады.","Мифологиялық түсіндірме (С. Қондыбай, З. Наурызбаева)."],["Мыс","Мыстан кемпір","Айлакер, тылсым күш иесі, батырдың жер астына түсуіне себепші.","Мыс атауымен байланысы - зерттеу болжамы."],["Шойын","Шойынқұлақ","Ерекше күш пен қаттылықтың бейнесі.","Шойын өндірісінің тарихи дәлелі емес, көркем символ."],["Темір","Темір хан","Билік пен күш. Темір үйі отқа төзімді.","Сақ кезеңіндегі темір қаруымен салыстырылады."],["Жылқы","Шалқұйрық","Сөйлейді, ақыл береді, батырды әлемдер арасында алып жүреді.","Ботай, Пазырық, Берел - тікелей шығу тегі емес, ұқсастық."],["Жылан","Жылан-Бапы хан","Жер асты патшалығының билеушісі.","Геродоттағы жылан денелі әйел, сақ аң стилі."],["Әйел","Кенжекей","Көреген, ақылды, Шалқұйрық пен жабдықты таңдайды.","Сақ-сармат әйелдерінің қарумен жерленуі; матриархаттың дәлелі емес."],["Алып құс","Алып Қарақұс","Балапандарын құтқарған батырды жер бетіне шығарады.","Шумерлік “Этана туралы аңыз”."],["Көмекшілер","Желаяқ, Таусоғар, Көлтауысар","Жылдамдық, алып күш, суды игеру.","Месопотамиядағы Абкаллу даналары."]];
+const E=[["Қасиетті ағаш","Алып Қарақұстың ұясы","Бүркіт пен жылан мекені"],["Жылан","Балапандарға қауіп төндіреді","Бүркітпен келісім жасап, кейін жазалайды"],["Батырдың әрекеті","Балапандарды құтқарады","Бүркітті құтқарады"],["Құстың көмегі","Батырды жер бетіне шығарады","Этананы аспанға көтереді"],["Сапар мақсаты","Жер асты әлемінен құтылу","Ұрпақ әкелетін өсімдікті іздеу"]];
+const M=[["Шаңырақтағы төс еттен туылу","Күн текті батыр туралы миф","Андронов, Беғазы-Дәндібай мәдениеттеріндегі күн культі"],["Мыстан кемпір","Тылсым күш, сынақ","Энеолит пен қола дәуіріндегі мыс өндірісі (Жезқазған)"],["Шойынқұлақ пен Темір хан","Беріктік, билік","Ерте темір дәуірі (б.з.д. VIII-III ғғ.)"],["Шалқұйрық","Әлемдер арасындағы серік","Ботай, Пазырық, Берел қорғандары"],["Жылан-Бапы хан","Жер асты әлемінің билеушісі","Сақ-скиф жылан бейнесі, Геродот аңызы"],["Кенжекей","Көреген ақылшы әйел","Сақ-сармат әйелдерінің қарумен жерленуі"],["Алып Қарақұс","Аспан әлемі, құтқарушы","Шумерлік “Этана туралы аңыз”"]];
+const Q=[["Неге дәл “Ер Төстік” ертегісі?","Бұл - қазақтың ең көне әрі күрделі ертегілерінің бірі. Онда бірден көп мотив бар: жер асты әлемі, тұлпар, металдар, ғажайып көмекшілер."],["Жобаның жаңалығы неде?","Металдар, жылқы, жылан, әйел бейнесі және шумер параллельдері бір жүйеге жиналып, тарих пен әдебиет сабағына арналған пәнаралық матрицаға айналды."],["Сонда ертегі шумерлерден шықты ма?","Жоқ. Бұл - типологиялық ұқсастық. Үш түсіндірме болуы мүмкін: ежелгі мәдени байланыс, кейінгі фольклорлық ықпал немесе ұқсас мотивтердің тәуелсіз пайда болуы."],["Гипотеза расталды ма?","Ішінара расталды. Ертегіде мәдени қабаттар бар, бірақ ол өзгеріссіз тарихи құжат емес."],["Пропптың 31 функциясы деген не?","Кез келген қиял-ғажайып ертегі құралатын типтік әрекеттер: үйден кету, көмекші алу, жауды жеңу. Пропп кейіпкерлерді есімімен емес, сюжеттегі қызметімен салыстырады."],["Үшінші туылу дегеніміз не?","Жасөспірімнің жауынгерге айналу рәсімі (инициация). Батыр жер астына түсіп, символдық түрде “өледі”, жер бетіне шығып, “қайта туады”. Бұл - З. Наурызбаеваның идеясы."],["Ботайда жылқы алғаш қолға үйретілді ме?","Ботай - жылқыны ерте пайдаланудың маңызды айғақтарының бірі. Бірақ ботай жылқылары қазіргі үй жылқыларының арғы тегі емес, бұл мәселе әлі пікірталаста."],["Жоба секцияға қалай байланысты?","Жоба әлемдік мәдени мұра мен этнографияға арналған: қазақ фольклоры скиф, скандинав және шумер мифологиясымен салыстырылады."]];
+$('levels').innerHTML=L.map((l,i)=>`<div class="pn"><span class="n">${i+1}</span><span class="w">${l[0]}</span><h3>${l[1]}</h3>${l[2]}</div>`).join('');
+$('chars').innerHTML=C.map(c=>`<div class="pn ch"><span class="tag">${c[0]}</span><h3>${c[1]}</h3><p>${c[2]}</p><p class="cv">${c[3]}</p></div>`).join('');
+const row=r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`;
+$('etab').innerHTML=E.map(row).join('');$('mtab').innerHTML=M.map(row).join('');
+for(const t of document.querySelectorAll('.stack')){const h=[...t.tHead.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||'')}
+
+/* Жауаптар кітабы */
+let qi=0;
+function showQ(){$('qn').textContent='СҰРАҚ '+(qi+1);$('qq').textContent=Q[qi][0];$('qt').textContent=Q[qi][1];$('pg').textContent=(qi+1)+' / '+Q.length;const a=$('qa');a.classList.remove('flip');void a.offsetWidth;a.classList.add('flip')}
+$('prev').onclick=()=>{qi=(qi+Q.length-1)%Q.length;showQ()};$('next').onclick=()=>{qi=(qi+1)%Q.length;showQ()};
+addEventListener('keydown',e=>{const r=$('kitap').getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()});
+showQ();
+{let x0=null;const bk=document.querySelector('.book');bk.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});bk.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)(dx<0?$('next'):$('prev')).click();x0=null});}
+
+/* Кері санақ: 11 желтоқсан 2026, 09:00 Астана (UTC+5) */
+const T=Date.UTC(2026,11,11,4,0,0);
+function cd(){let s=Math.max(0,Math.floor((T-Date.now())/1000));if(!s){$('cdl').textContent='Жоба қорғалды. Рахмет!';}
+ $('d').textContent=Math.floor(s/86400);$('h').textContent=String(Math.floor(s%86400/3600)).padStart(2,'0');$('m').textContent=String(Math.floor(s%3600/60)).padStart(2,'0');$('s').textContent=String(s%60).padStart(2,'0')}
+cd();setInterval(cd,1000);
+
+/* Төменгі мәзір: белсенді бөлім */
+{const tabs=[...document.querySelectorAll('#tabs a')];const map=new Map(tabs.map(a=>[a.getAttribute('href').slice(1),a]));
+ const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){tabs.forEach(t=>t.classList.remove('on'));const a=map.get(e.target.id);if(a)a.classList.add('on')}},{rootMargin:'-45% 0px -50% 0px'});
+ ['joba','jol','keyipker','matrica','kitap'].forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el)});}
+/* Мәзір */
+$('menuB').onclick=()=>{const o=$('menu').classList.toggle('open');$('menuB').setAttribute('aria-expanded',o)};
+$('menu').onclick=e=>{if(e.target.tagName==='A'){$('menu').classList.remove('open');$('menuB').setAttribute('aria-expanded',false)}};
+
+/* Домбыра (пиксель) */
+{const c=$('dombra'),x=c.getContext('2d');
+ for(let y=0;y<110;y++)for(let i=0;i<44;i++){
+  const u=i-22,v=y;let col=null;
+  const by=82,dx=u/17,dy=(v-by)/24;
+  if(dx*dx+dy*dy<1&&v>60)col=(dx*dx+dy*dy<.25&&v>78)?'#3b2410':(u<-6?'#e0a94e':u>6?'#9a5a22':'#c98636');
+  else if(Math.abs(u)<=3&&v>=8&&v<=62)col=Math.abs(u)<=1?'#7a4518':'#b07028';
+  else if(v<10&&v>=0&&Math.abs(u)<=4)col='#5a3210';
+  if(col){x.fillStyle=col;x.fillRect(i,y,1,1)}
+  if(col&&(v===20||v===34||v===48)&&Math.abs(u)<=3){x.fillStyle='#ffd27a';x.fillRect(i,y,1,1)}
+ }
+ x.fillStyle='#f4eeff';x.fillRect(21,6,1,98);x.fillRect(23,6,1,98);}
+
+/* Пиксель аспан */
+const cv=$('sky'),g=cv.getContext('2d');let W=320,H=180,scrollP=0;
+function rnd(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+let ridge=[],snow=[],far=[],near=[],stars=[],grass=[],shoot=[];
+function build(){H=180;W=Math.max(180,Math.round(H*innerWidth/innerHeight));cv.width=W;cv.height=H;const r=rnd(7);
+ const px=Math.round(W*.62);ridge=[];for(let x=0;x<W;x++){const d=Math.abs(x-px)/(W*.36);ridge.push(Math.round(34+Math.min(1,d)*92+(r()*6-3)*(1-d*.5)))}
+ snow=[];let sn=62;for(let x=0;x<W;x++){sn+=Math.round(r()*4-2);sn=Math.max(54,Math.min(72,sn));snow.push(sn)}
+ for(let i=1;i<W;i++)if(Math.abs(ridge[i]-ridge[i-1])>3)ridge[i]=ridge[i-1]+Math.sign(ridge[i]-ridge[i-1])*3;
+ far=[];let f=112;for(let x=0;x<W;x++){f+=Math.round(r()*4-2);f=Math.max(100,Math.min(124,f));far.push(f)}
+ near=[];for(let x=0;x<W;x++)near.push(Math.round(142+Math.sin(x/37)*4+Math.sin(x/11)*1.5));
+ stars=[];for(let i=0;i<W*.5;i++)stars.push([Math.floor(r()*W),Math.floor(r()*100),r()]);
+ grass=[];for(let x=0;x<W;x+=2)grass.push([x,Math.floor(r()*8)+3,r()]);}
+const lerp=(a,b,t)=>a+(b-a)*t;
+function mix(c1,c2,t){const a=parseInt(c1.slice(1),16),b=parseInt(c2.slice(1),16);return`rgb(${Math.round(lerp(a>>16,b>>16,t))},${Math.round(lerp(a>>8&255,b>>8&255,t))},${Math.round(lerp(a&255,b&255,t))})`}
+const DAY=['#3a1c78','#6b2f9c','#b04d9a','#e8728a','#ffa36b','#ffcf7a'],NIGHT=['#07041a','#0e0830','#1a1046','#2a1a5e','#3b2672','#4a3184'];
+let tk=0,last=0;
+function draw(ts){requestAnimationFrame(draw);if(ts-last<90)return;last=ts;tk++;const p=scrollP;
+ for(let i=0;i<6;i++){g.fillStyle=mix(DAY[i],NIGHT[i],p);g.fillRect(0,Math.floor(i*22),W,22)}
+ for(let i=0;i<5;i++){g.fillStyle=mix(DAY[i+1],NIGHT[i+1],p);for(let x=(i%2);x<W;x+=2)g.fillRect(x,i*22+21,1,1)}
+ for(const s of stars){const a=(p*1.3-.15)+(s[2]>.5?.2:0);if(a<=0)continue;if((tk+Math.floor(s[2]*20))%23===0)continue;g.fillStyle=`rgba(255,250,230,${Math.min(1,a)})`;g.fillRect(s[0],s[1],1,1)}
+ const sy=Math.round(lerp(98,130,p));g.fillStyle=mix('#ffe08a','#f4eeff',p);for(let y=-12;y<=0;y++){const w=Math.floor(Math.sqrt(144-y*y));g.fillRect(Math.round(W*.3)-w,sy+y,w*2,1)}
+ g.fillStyle=mix('#2a1450','#120a30',p);for(let i=0;i<3;i++){const bx=Math.round((tk*.6+i*40)%(W+40))-20,by=40+i*9;g.fillRect(bx,by,2,1);g.fillRect(bx+2,by+1,2,1);g.fillRect(bx+4,by,2,1)}
+ for(let x=0;x<W;x++){g.fillStyle=mix('#5d3c9e','#24185a',p);g.fillRect(x,far[x],1,H-far[x])}
+ const px=Math.round(W*.62);
+ for(let x=0;x<W;x++){const top=ridge[x];const left=x<px;
+  const se=snow[x],sh=false;
+  for(let y=top;y<H;y++){let c;if(y<se)c=y<top+2?'#ffffff':(left?(sh?'#cbbcf5':'#ece4ff'):(sh?'#9c86e0':'#bba6f0'));else if(y===se&&x%2)c=left?'#ece4ff':'#bba6f0';else c=left?(sh?'#8f72db':'#a58ae6'):(sh?'#5a37ad':'#6b45c2');g.fillStyle=mix(c,'#2b1f63',p*.75);g.fillRect(x,y,1,1)}}
+ for(let x=0;x<W;x++){g.fillStyle=mix('#1f4a46','#0f2627',p);g.fillRect(x,near[x],1,H-near[x])}
+ const yx=Math.round(W*.42),yb=near[yx]+2;
+ g.fillStyle=mix('#d8c7a6','#6e6488',p);g.fillRect(yx-11,yb-9,23,9);for(let i=0;i<5;i++)g.fillRect(yx-10+i*2,yb-10-i,21-i*4,1);
+ g.fillStyle=mix('#b03a3a','#5a2a4a',p);g.fillRect(yx-11,yb-8,23,1);g.fillRect(yx-2,yb-6,5,6);
+ g.fillStyle='#ffcf6b';if(p>.35){g.fillRect(yx-1,yb-5,3,4)}
+ g.fillStyle='rgba(230,220,255,.55)';for(let i=0;i<5;i++){const s=(tk+i*3)%15;g.fillRect(yx+Math.round(Math.sin((tk+i*3)/3)*1.5),yb-16-s,1,1)}
+ g.fillStyle=mix('#163a2c','#0a1d18',p);for(const tx of [W*.72,W*.76,W*.8]){const t=Math.round(tx),b=near[t];for(let i=0;i<9;i++)g.fillRect(t-Math.floor(i/2),b-12+i,1+Math.floor(i/2)*2,1);g.fillRect(t,b-3,1,3)}
+ for(const s of grass){const sw=Math.round(Math.sin(tk/4+s[2]*6));g.fillStyle=mix('#2b6a4a','#123528',p);for(let k=0;k<s[1];k++)g.fillRect(s[0]+(k>s[1]/2?sw:0),H-k-1,1,1);if(s[2]>.82){g.fillStyle=s[2]>.92?'#8f9bff':'#b8a8ff';g.fillRect(s[0]+sw,H-s[1]-1,1,1)}}
+ g.fillStyle=mix('#163c2e','#0a1f19',p);g.fillRect(0,H-3,W,3);
+ shoot=shoot.filter(s=>s.t<16);for(const s of shoot){s.t++;for(let k=0;k<6;k++){g.fillStyle=`rgba(255,240,200,${(1-k/6)*(1-s.t/16)})`;g.fillRect(Math.round(s.x-k*2),Math.round(s.y-k),2,1)}s.x+=4;s.y+=2}}
+function onScroll(){const m=document.documentElement.scrollHeight-innerHeight;scrollP=m>0?Math.min(1,scrollY/m):0}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',build);
+document.addEventListener('click',e=>{if(e.target.closest('.pn,.btn,a,button,.book,nav,footer,#intro .col'))return;shoot.push({x:e.clientX/innerWidth*W,y:e.clientY/innerHeight*H,t:0})});
+build();onScroll();requestAnimationFrame(draw);
+
+/* Күй: Karplus-Strong домбыра */
+let ac=null,on=false,timer=null,step=0;
+const notes=[0,3,5,7,10,12,10,7,5,7,3,5,0,-2,0,3],bass=[0,0,-5,-5,-7,-7,-5,-5];
+function pluck(f,t,v){const sr=ac.sampleRate,N=Math.round(sr/f),len=Math.round(sr*1.6),b=ac.createBuffer(1,len,sr),d=b.getChannelData(0);for(let i=0;i<N;i++)d[i]=Math.random()*2-1;for(let i=N;i<len;i++)d[i]=(d[i-N]+d[i-N+1])*.4985;const s=ac.createBufferSource(),gn=ac.createGain();s.buffer=b;gn.gain.value=v;s.connect(gn).connect(ac.destination);s.start(t)}
+function tick(){const b=146.83,t=ac.currentTime+.05;pluck(b*2**(notes[step%16]/12),t,.32);if(step%2===0)pluck(b/2*2**(bass[(step/2)%8]/12),t,.2);if(step%4===3)pluck(b*2**(notes[(step+2)%16]/12),t+.14,.16);step++}
+async function setSound(v){try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();await ac.resume();on=v;clearInterval(timer);if(on)timer=setInterval(tick,280);$('snd').querySelector('.t').textContent=on?'Күй: қосулы':'Күй: өшік';$('snd').setAttribute('aria-pressed',on)}catch(e){$('snd').querySelector('.t').textContent='Дыбыс жоқ'}}
+function enter(){$('intro').classList.add('hide');setTimeout(()=>$('intro').remove(),700)}
+$('kui1').onclick=()=>{setSound(true);enter()};$('enter').onclick=enter;$('snd').onclick=()=>setSound(!on);
+}
+</script>
+
+<style>
+/* Телефонға арналған интерфейс */
+#tabs{display:none}
+.swipe-hint{display:none}
+@media(max-width:700px){
+ body{font-size:18px;padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+ .band{padding:22px 12px}
+ h2{font-size:17px}
+ .pn{padding:16px;box-shadow:4px 4px 0 var(--ink)}
+ #menuB{display:none}
+ .lv,.chars,.tl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:20px 12px 10px;margin:0 -12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .lv::-webkit-scrollbar,.chars::-webkit-scrollbar,.tl::-webkit-scrollbar{display:none}
+ .lv>*,.chars>*,.tl>*{flex:0 0 84%;scroll-snap-align:center}
+ .tl{margin:10px -16px;padding:10px 16px}
+ .swipe-hint{display:flex;justify-content:space-between;align-items:center;font-size:15px;color:var(--mint);margin:8px 2px 0}
+ .swipe-hint b{font:10px "Press Start 2P";color:var(--mint)}
+ .stats{gap:10px}.stats div{padding:12px;font-size:16px}.stats b{font-size:20px}
+ .cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.cd div{min-width:0;padding:10px 4px}.cd b{font-size:18px}.cd span{font-size:14px}
+ .hero{min-height:calc(100svh - 66px)}
+ .big{font-size:clamp(40px,13vw,60px)}
+ .hbox{display:block}
+ #intro .top{font-size:9px;top:12px}
+ .book p{font-size:19px}
+ .quote{font-size:12px}
+ .swipe-t{display:block;width:100%}
+ .swipe-t tbody{display:flex;width:100%;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:10px 2px;scrollbar-width:none}
+ .swipe-t tbody::-webkit-scrollbar{display:none}
+ .swipe-t tr{flex:0 0 86%;scroll-snap-align:center;border:3px solid var(--ln)!important;background:rgba(122,79,224,.12);padding:12px!important}
+ .swipe-t tr:nth-child(even) td{background:none}
+ .swipe-t td{padding-inline-start:6.6em!important}.swipe-t td::before{width:6.2em!important;margin-inline-start:-6.6em!important}
+ #tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;border-bottom:0;z-index:15;background:rgba(11,6,36,.96);border-top:3px solid var(--ln);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+ #tabs a{display:grid;justify-items:center;gap:3px;text-decoration:none;color:var(--tx);font-size:14px;padding:4px 0;min-height:48px}
+ #tabs a i{font:12px "Press Start 2P";font-style:normal;width:30px;height:24px;display:grid;place-items:center;border:2px solid var(--ln);background:#2a1a5e}
+ #tabs a.on{color:var(--gold)}#tabs a.on i{background:var(--gold);color:var(--ink);border-color:var(--ink)}
+}
+</style>
+</body>
+</html>
